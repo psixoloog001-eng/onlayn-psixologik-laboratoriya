@@ -16,3 +16,15 @@
         && request.auth.token.email == 'javoxirshermatov94@gmail.com'
         && request.auth.token.email_verified == true;
     }
+
+// ===== Psixologik testlar natijalari (anonim, foydalanuvchi roziligi bilan) =====
+match /anonResults/{rid} {
+  allow create: if rid.size() <= 40
+    && request.resource.data.keys().hasOnly(['sid','test','type','j','age','gender','lang','at'])
+    && request.resource.data.test is string && request.resource.data.test.size() <= 40
+    && request.resource.data.type is string && request.resource.data.type.size() <= 10
+    && request.resource.data.sid is string && request.resource.data.sid.size() <= 40
+    && request.resource.data.j is string && request.resource.data.j.size() <= 20000
+    && request.resource.data.at == request.time;
+  allow read, delete: if isAdmin();
+}

@@ -131,7 +131,7 @@ function render() {
   const th = (k, t) => `<th data-k="${k}" class="${sort[0] === k ? 'on' : ''}">${t}${sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   app.innerHTML = `
     <div class="t-head"><h1>${L("O'qituvchi sahifasi", 'Страница преподавателя')}</h1>
-      <div class="row-actions"><button class="btn secondary" id="trel">↻ ${L('Yangilash', 'Обновить')}</button><button class="btn secondary" id="tout">${L('Chiqish', 'Выйти')}</button></div></div>
+      <div class="row-actions"><a class="btn" href="#admin">${L('Barcha testlar natijalari', 'Результаты всех тестов')}</a><button class="btn secondary" id="trel">↻ ${L('Yangilash', 'Обновить')}</button><button class="btn secondary" id="tout">${L('Chiqish', 'Выйти')}</button></div></div>
     ${loadErr ? `<div class="notice danger">${L('Natijalarni yuklab bo\'lmadi', 'Не удалось загрузить результаты')}: ${esc(loadErr)}. ${L("Firestore xavfsizlik qoidalari joylanganini tekshiring.", 'Проверьте, опубликованы ли правила безопасности Firestore.')}</div>` : ''}
     <div class="card t-filters">
       <label>${L('Fan', 'Предмет')}<select id="fexam"><option value="">${L('Barchasi', 'Все')}</option>${exams.map(x => `<option value="${esc(x)}" ${F.exam === x ? 'selected' : ''}>${esc((EX[x] || {}).title || x)}</option>`).join('')}</select></label>
@@ -246,4 +246,145 @@ route = function () {
 };
 window.addEventListener('hashchange', route);
 onAuthStateChanged(auth, u => { user = u; if (!u) rows = null; if ((location.hash || '').startsWith('#teacher')) viewTeacher(); });
+route();
+
+// ================= Psixologik testlar: anonim natijalar (rozilik bilan) =================
+const CK = 'psixolab-consent', AQ = 'psixolab-anon-queue', AS = 'psixolab-anon-sent';
+const getC = () => { try { return JSON.parse(localStorage.getItem(CK)); } catch (e) { return null; } };
+const setC = c => { try { localStorage.setItem(CK, JSON.stringify(c)); } catch (e) {} };
+const rid = () => Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
+const keyOf = r => (r.id || '') + '|' + (r.date || '');
+function sentSet() { try { return new Set(JSON.parse(localStorage.getItem(AS) || '[]')); } catch (e) { return new Set(); } }
+function markSent(k) { const s = sentSet(); s.add(k); try { localStorage.setItem(AS, JSON.stringify([...s].slice(-2000))); } catch (e) {} }
+function queueAnon(r) {
+  const c = getC(); if (!c || !c.ok || !r || r.type === 'exam') return;
+  const k = keyOf(r); if (sentSet().has(k)) return;
+  let q = []; try { q = JSON.parse(localStorage.getItem(AQ) || '[]'); } catch (e) {}
+  if (q.some(x => x.k === k)) return;
+  const j = JSON.stringify(r); if (j.length > 19000) return;
+  q.push({ k, rid: rid(), test: String(r.id || '').slice(0, 40), type: String(r.type || '').slice(0, 10), j });
+  try { localStorage.setItem(AQ, JSON.stringify(q)); } catch (e) {}
+}
+let aflush = false;
+async function flushAnon() {
+  const c = getC(); if (!c || !c.ok || aflush) return; aflush = true;
+  try {
+    let q = []; try { q = JSON.parse(localStorage.getItem(AQ) || '[]'); } catch (e) {}
+    for (const it of q) {
+      try {
+        await withTimeout(setDoc(doc(db, 'anonResults', it.rid), { sid: c.sid, test: it.test, type: it.type, j: it.j, age: c.age || 0, gender: c.gender || '', lang, at: serverTimestamp() }), 15000);
+        markSent(it.k);
+        let q2 = []; try { q2 = JSON.parse(localStorage.getItem(AQ) || '[]'); } catch (e) {}
+        localStorage.setItem(AQ, JSON.stringify(q2.filter(x => x.k !== it.k)));
+      } catch (e) { if (e && e.code === 'permission-denied') { let q2 = JSON.parse(localStorage.getItem(AQ) || '[]'); localStorage.setItem(AQ, JSON.stringify(q2.filter(x => x.k !== it.k))); } else break; }
+    }
+  } finally { aflush = false; }
+}
+function askConsent() {
+  if (getC() || document.getElementById('consentBox')) return;
+  const w = document.createElement('div'); w.className = 'exam-warn'; w.id = 'consentBox';
+  w.innerHTML = `<div class="exam-warn-box" style="max-width:520px">
+    <b style="color:#5B47E0">${L('Ilmiy tadqiqotga hissa qo\'shing', 'Помогите науке')}</b>
+    <p>${L("PsixoLab o'zbek tilidagi testlar uchun normalar va ishonchlilik ko'rsatkichlarini ishlab chiqmoqda. Natijalaringizni <b>ismsiz (anonim)</b> holda ilmiy tahlil uchun yuborishga rozimisiz? Ism, email yoki boshqa shaxsiy ma'lumot yuborilmaydi.", 'PsixoLab разрабатывает нормы и показатели надёжности для тестов на узбекском языке. Согласны ли вы <b>анонимно</b> отправлять свои результаты для научного анализа? Имя, email и другие личные данные не передаются.')}</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin:.6rem 0">
+      <label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem">${L('Yoshingiz (ixtiyoriy)', 'Возраст (необязательно)')}<input id="cAge" type="number" min="7" max="99" style="width:120px;padding:.5rem;border:1.5px solid #DED8F6;border-radius:8px"></label>
+      <label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem">${L('Jinsingiz (ixtiyoriy)', 'Пол (необязательно)')}<select id="cGen" style="padding:.5rem;border:1.5px solid #DED8F6;border-radius:8px"><option value="">—</option><option value="m">${L('Erkak', 'Мужской')}</option><option value="f">${L('Ayol', 'Женский')}</option></select></label>
+    </div>
+    <div class="row-actions"><button class="btn" id="cYes">${L('Roziman', 'Согласен(на)')}</button><button class="btn secondary" id="cNo">${L("Yo'q, rahmat", 'Нет, спасибо')}</button></div>
+    <p class="meta" style="margin-top:.6rem">${L("Fikringizni keyin «Natijalarim» sahifasida o'zgartirishingiz mumkin.", 'Решение можно изменить на странице «Мои результаты».')}</p></div>`;
+  document.body.appendChild(w);
+  document.getElementById('cYes').addEventListener('click', () => {
+    const age = Math.max(0, Math.min(99, parseInt(document.getElementById('cAge').value) || 0)), gender = document.getElementById('cGen').value;
+    setC({ ok: true, age, gender, sid: rid(), at: Date.now() }); w.remove();
+    loadResults().forEach(queueAnon); flushAnon();
+  });
+  document.getElementById('cNo').addEventListener('click', () => { setC({ ok: false, at: Date.now() }); w.remove(); });
+}
+const _save = saveResult;
+saveResult = function (r) {
+  _save(r);
+  if (r && r.type !== 'exam') { const c = getC(); if (!c) setTimeout(askConsent, 1200); else if (c.ok) { queueAnon(r); flushAnon(); } }
+};
+flushAnon(); window.addEventListener('online', flushAnon);
+
+// ================= Admin sahifasi: barcha psixologik test natijalari =================
+let arows = null, aerr = '', aF = { test: '', from: '', to: '', gender: '' };
+async function loadAnon() {
+  aerr = '';
+  try {
+    const snap = await getDocs(query(collection(db, 'anonResults'), orderBy('at', 'desc'), limit(10000)));
+    arows = snap.docs.map(d => { const x = d.data(); let r = {}; try { r = JSON.parse(x.j); } catch (e) {} return { id: d.id, ...x, r }; });
+  } catch (e) { arows = []; aerr = e.code || e.message; }
+}
+const tName = id => (TESTS[id] ? TESTS[id].name[lang] : (() => { const e = EXPERIMENTS.find(x => x.id === id); return e ? t(e.title) : id; })());
+const mainNum = r => [r.score, r.index, r.value, r.pct, r.E].find(v => typeof v === 'number');
+function viewAdmin() {
+  if (!(location.hash || '').startsWith('#admin')) return;
+  document.body.dataset.page = 'teacher';
+  if (!user || !isAdmin()) { viewTeacher(); return; }
+  if (!arows) { app.innerHTML = `<h1>${L('Admin: barcha natijalar', 'Админ: все результаты')}</h1><p>${L('Yuklanmoqda…', 'Загрузка…')}</p>`; loadAnon().then(viewAdmin); return; }
+  const from = aF.from ? new Date(aF.from + 'T00:00') : null, to = aF.to ? new Date(aF.to + 'T23:59:59') : null;
+  const dtA = x => x.at && x.at.toDate ? x.at.toDate() : new Date(x.r.date || 0);
+  const list = arows.filter(x => (!aF.test || x.test === aF.test) && (!aF.gender || x.gender === aF.gender) && (!from || dtA(x) >= from) && (!to || dtA(x) <= to));
+  const tests = [...new Set(arows.map(x => x.test))];
+  const by = tests.map(id => { const xs = list.filter(x => x.test === id), nums = xs.map(x => mainNum(x.r)).filter(v => v != null); const m = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null; const sd = nums.length > 1 ? Math.sqrt(nums.reduce((a, b) => a + (b - m) ** 2, 0) / (nums.length - 1)) : null; return { id, n: xs.length, m, sd, ages: xs.filter(x => x.age).map(x => x.age) }; }).filter(x => x.n).sort((a, b) => b.n - a.n);
+  const people = new Set(list.map(x => x.sid)).size;
+  const fmt = v => v == null ? '—' : (Math.round(v * 10) / 10).toString().replace('.', ',');
+  app.innerHTML = `
+    <div class="t-head"><h1>${L('Admin: barcha natijalar', 'Админ: все результаты')}</h1>
+      <div class="row-actions"><a class="btn secondary" href="#teacher">${L('Bilim testlari', 'Тесты знаний')}</a><button class="btn secondary" id="arel">↻ ${L('Yangilash', 'Обновить')}</button><button class="btn secondary" id="aout">${L('Chiqish', 'Выйти')}</button></div></div>
+    ${aerr ? `<div class="notice danger">${esc(aerr)}</div>` : ''}
+    <div class="card t-filters">
+      <label>${L('Test', 'Тест')}<select id="aftest"><option value="">${L('Barchasi', 'Все')}</option>${tests.map(x => `<option value="${esc(x)}" ${aF.test === x ? 'selected' : ''}>${esc(tName(x))}</option>`).join('')}</select></label>
+      <label>${L('Jinsi', 'Пол')}<select id="afgen"><option value="">${L('Barchasi', 'Все')}</option><option value="m" ${aF.gender === 'm' ? 'selected' : ''}>${L('Erkak', 'М')}</option><option value="f" ${aF.gender === 'f' ? 'selected' : ''}>${L('Ayol', 'Ж')}</option></select></label>
+      <label>${L('Sanadan', 'С даты')}<input type="date" id="affrom" value="${aF.from}"></label>
+      <label>${L('Sanagacha', 'По дату')}<input type="date" id="afto" value="${aF.to}"></label>
+    </div>
+    <div class="t-stats">
+      <div class="card"><b>${list.length}</b><span>${L('natija', 'результатов')}</span></div>
+      <div class="card"><b>${people}</b><span>${L('foydalanuvchi (anonim)', 'пользователей (анонимно)')}</span></div>
+      <div class="card"><b>${by.length}</b><span>${L('test va tajriba', 'тестов и экспериментов')}</span></div>
+      <div class="card"><b>${list.filter(x => x.age).length ? fmt(list.filter(x => x.age).reduce((a, b) => a + b.age, 0) / list.filter(x => x.age).length) : '—'}</b><span>${L("o'rtacha yosh", 'средний возраст')}</span></div>
+    </div>
+    ${aF.test ? '' : `<h2>${L("Testlar bo'yicha", 'По тестам')}</h2><div class="t-wrap"><table class="t-table"><thead><tr><th>${L('Test', 'Тест')}</th><th>N</th><th>${L("O'rtacha", 'Среднее')}</th><th>SD</th><th></th></tr></thead><tbody>
+      ${by.map(x => `<tr><td><b>${esc(tName(x.id))}</b></td><td>${x.n}</td><td>${fmt(x.m)}</td><td>${fmt(x.sd)}</td><td><button class="t-more" data-t="${esc(x.id)}">${L("Ko'rish", 'Открыть')}</button></td></tr>`).join('') || `<tr><td colspan="5">${L("Hozircha natija yo'q. Natijalar foydalanuvchilar rozilik berganidan keyin keladi.", 'Пока нет результатов. Они появятся после согласия пользователей.')}</td></tr>`}</tbody></table></div>`}
+    <div class="t-tabs"><span class="t-sp"></span><button class="btn" id="acsv">⬇ Excel (CSV)</button></div>
+    <div class="t-wrap"><table class="t-table"><thead><tr><th>#</th><th>${L('Test', 'Тест')}</th><th>${L('Natija', 'Результат')}</th><th>${L('Izoh', 'Примечание')}</th><th>${L('Yosh', 'Возраст')}</th><th>${L('Jins', 'Пол')}</th><th>${L('Sana', 'Дата')}</th></tr></thead><tbody>
+      ${list.slice(0, 500).map((x, i) => { let d = {}; try { d = describe(x.r) || {}; } catch (e) {} return `<tr><td>${i + 1}</td><td>${esc(tName(x.test))}</td><td><b>${esc(String(d.result ?? mainNum(x.r) ?? ''))}</b></td><td>${esc(String(d.note || ''))}</td><td>${x.age || '—'}</td><td>${x.gender === 'm' ? L('E', 'М') : x.gender === 'f' ? L('A', 'Ж') : '—'}</td><td>${dstr(dtA(x))}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    ${list.length > 500 ? `<p class="meta">${L('Birinchi 500 tasi ko\'rsatildi; to\'liq ro\'yxat CSV faylda.', 'Показаны первые 500; полный список в CSV.')}</p>` : ''}`;
+  const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+  on('aftest', 'change', e => { aF.test = e.target.value; viewAdmin(); });
+  on('afgen', 'change', e => { aF.gender = e.target.value; viewAdmin(); });
+  on('affrom', 'change', e => { aF.from = e.target.value; viewAdmin(); });
+  on('afto', 'change', e => { aF.to = e.target.value; viewAdmin(); });
+  on('arel', 'click', () => { arows = null; viewAdmin(); });
+  on('aout', 'click', () => { arows = null; rows = null; signOut(auth); });
+  app.querySelectorAll('.t-more[data-t]').forEach(b => b.addEventListener('click', () => { aF.test = b.dataset.t; viewAdmin(); }));
+  on('acsv', 'click', () => {
+    const keys = [...new Set(list.flatMap(x => Object.keys(x.r).filter(k => ['number', 'string'].includes(typeof x.r[k]))))].filter(k => !['type', 'date'].includes(k));
+    const cell = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const head = ['test', 'sid', 'age', 'gender', 'date', ...keys, 'json'];
+    const lines = [head.join(';')].concat(list.map(x => [x.test, x.sid, x.age || '', x.gender || '', dstr(dtA(x)), ...keys.map(k => x.r[k]), x.j].map(cell).join(';')));
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `psixolab_${aF.test || 'barcha'}_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  });
+}
+// Rozilikni o'zgartirish — Natijalarim sahifasida
+function consentToggle() {
+  if (document.getElementById('cToggle')) return;
+  const c = getC();
+  app.insertAdjacentHTML('beforeend', `<div class="card" id="cToggle" style="margin-top:1rem"><p style="margin:0 0 .5rem">${c && c.ok ? L("Natijalaringiz anonim holda ilmiy tahlil uchun yuborilmoqda.", 'Ваши результаты анонимно отправляются для научного анализа.') : L("Natijalaringiz faqat shu brauzerda saqlanadi.", 'Ваши результаты хранятся только в этом браузере.')}</p><button class="btn secondary" id="cTgl">${c && c.ok ? L('Yuborishni to\'xtatish', 'Прекратить отправку') : L('Anonim yuborishga rozilik berish', 'Дать согласие на анонимную отправку')}</button></div>`);
+  document.getElementById('cTgl').addEventListener('click', () => { if (c && c.ok) { setC({ ok: false, at: Date.now() }); } else { try { localStorage.removeItem(CK); } catch (e) {} askConsent(); } document.getElementById('cToggle').remove(); });
+}
+const _route2 = route;
+window.removeEventListener('hashchange', _route2);
+route = function () {
+  const pg = (location.hash || '#home').slice(1).split('/')[0];
+  _route2();
+  if (pg === 'admin') { viewAdmin(); window.scrollTo(0, 0); }
+  if (pg === 'results') consentToggle();
+};
+window.addEventListener('hashchange', route);
+onAuthStateChanged(auth, () => { if ((location.hash || '').startsWith('#admin')) setTimeout(viewAdmin, 0); });
 route();

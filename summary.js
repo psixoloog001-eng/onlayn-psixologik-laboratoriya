@@ -166,7 +166,7 @@
       <section class="conclusion sm-main"><h2>${L('Umumiy xulosa', 'Общее заключение')}</h2>${summ}</section>
       ${sec.join('')}
       ${todo.length ? `<section class="card sm-sec sm-todo-sec"><h2>${L("Xulosani to'ldirish uchun", 'Чтобы дополнить заключение')}</h2><p class="meta">${L("Quyidagi testlarni topshirsangiz, xulosa aniqroq bo'ladi:", 'Пройдите эти тесты, чтобы заключение стало точнее:')}</p><ul class="sm-todo">${todo.map(id => `<li><a href="${link(id)}">${esc(nm(id))}</a></li>`).join('')}</ul></section>` : ''}
-      <p class="meta">${esc(L("Bu avtomatik tuzilgan o'z-o'zini anglash hisoboti, tibbiy yoki psixologik tashxis emas. Natijalar faqat sizning brauzeringizda qayta ishlanadi. Muhim qarorlar (kasb tanlash, davolanish) uchun hisobotni psixolog bilan muhokama qiling.", 'Это автоматический отчёт для самопознания, а не медицинский или психологический диагноз. Результаты обрабатываются только в вашем браузере. Для важных решений (выбор профессии, лечение) обсудите отчёт с психологом.'))}</p>`;
+      <p class="meta">${esc(L("Bu avtomatik tuzilgan o'z-o'zini anglash hisoboti, tibbiy yoki psixologik tashxis emas. Hisobot faqat sizning brauzeringizda tuziladi. Muhim qarorlar (kasb tanlash, davolanish) uchun hisobotni psixolog bilan muhokama qiling.", 'Это автоматический отчёт для самопознания, а не медицинский или психологический диагноз. Результаты обрабатываются только в вашем браузере. Для важных решений (выбор профессии, лечение) обсудите отчёт с психологом.'))}</p>`;
   }
 
   const css = document.createElement('style');

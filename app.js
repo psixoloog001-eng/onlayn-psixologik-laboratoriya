@@ -5,7 +5,7 @@ const T = {
   uz: {
     brand: 'PsixoLab',
     navHome: 'Bosh sahifa', navTests: 'Testlar', navExp: 'Tajribalar', navResults: 'Natijalarim',
-    footer: "Natijalar faqat sizning brauzeringizda saqlanadi va hech qayerga yuborilmaydi. Bu sayt tibbiy tashxis qo'ymaydi.",
+    footer: "Natijalar brauzeringizda saqlanadi; faqat roziligingiz bilan ismsiz (anonim) holda ilmiy tahlil uchun yuboriladi. Bilim testlari natijasi o'qituvchiga boradi. Bu sayt tibbiy tashxis qo'ymaydi.",
     heroTitle: 'Onlayn psixologik laboratoriya',
     heroText: "Ilmiy asoslangan so'rovnomalar va kognitiv tajribalar yordamida o'zingizni sinab ko'ring. Bepul, ro'yxatdan o'tish shart emas.",
     important: 'Muhim',
@@ -43,7 +43,7 @@ const T = {
   ru: {
     brand: 'PsixoLab',
     navHome: 'Главная', navTests: 'Тесты', navExp: 'Эксперименты', navResults: 'Мои результаты',
-    footer: 'Результаты хранятся только в вашем браузере и никуда не отправляются. Сайт не ставит медицинских диагнозов.',
+    footer: 'Результаты хранятся в вашем браузере; только с вашего согласия анонимно отправляются для научного анализа. Результаты тестов знаний получает преподаватель. Сайт не ставит медицинских диагнозов.',
     heroTitle: 'Онлайн психологическая лаборатория',
     heroText: 'Проверьте себя с помощью научно обоснованных опросников и когнитивных экспериментов. Бесплатно и без регистрации.',
     important: 'Важно',
