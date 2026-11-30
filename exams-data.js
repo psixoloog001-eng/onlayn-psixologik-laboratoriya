@@ -1,4 +1,4 @@
-/* PsixoLab — bilim testlari savollar bazasi. "Psixologik konsultatsiya" fani (muallif: J. Shermatov), 119 ta savol: [mavzu, savol, [A,B,C,D], to'g'ri javob indeksi].
+/* PsixoLab — bilim testlari savollar bazasi (muallif: J. Shermatov): [mavzu, savol, [A,B,C,D], to'g'ri javob indeksi].
    Javob variantlari uzunligi muvozanatlangan: to'g'ri javob eng uzun variant bo'lib qolmasligi uchun. */
 window.EXAMS = {
 "konsultatsiya": {
@@ -1319,6 +1319,1121 @@ window.EXAMS = {
 "«Balki bu dangasalik emas, o'zingiz tanlamagan yo'lga qarshilikdir?»"
 ],
 3
+]
+]
+},
+"motivatsiya": {
+"title": "Shaxs, emotsiya va motivatsiya psixologiyasi",
+"author": "Javohir Shermatov",
+"topics": [
+"Shaxsning emotsional jabhasi",
+"Shaxsiy xususiyatlar va ularning motivatsiyaga ta’siri",
+"Xarakter va temperament aksentuatsiyasini aniqlash metodikasi",
+"Ehtiyojni o‘rganish metodlari",
+"Motiv va motivatsiya: tushuncha va o‘rganish metodlari",
+"Motivlarni aniqlashning eksperimental metodlari",
+"Shaxs temperamentini tadqiq etish metodlari"
+],
+"qs": [
+[
+0,
+"Emotsiya tarkibidagi qaysi komponent yuz ifodasi, ovoz ohangi va gavda holatida namoyon bo‘ladi?",
+[
+"Fiziologik",
+"Ekspressiv",
+"Subyektiv",
+"Kognitiv"
+],
+1
+],
+[
+0,
+"Imtihon oldidan hayajon talabani sergak qilib, diqqatini bir joyga to‘playdi. Bu emotsiyaning qaysi funksiyasiga misol?",
+[
+"Kommunikativ (ifodalovchi)",
+"Safarbar qiluvchi",
+"Baholovchi (reflektor)",
+"Signal (ogohlantiruvchi)"
+],
+1
+],
+[
+0,
+"Kuchi juda yuqori, davomiyligi qisqa (daqiqalar) bo‘lib, o‘zini nazorat qilish pasayadigan emotsional holat qanday ataladi?",
+[
+"Kayfiyat",
+"Ehtiros",
+"Frustratsiya",
+"Affekt"
+],
+3
+],
+[
+0,
+"Maqsad yo‘lida yengib bo‘lmas to‘siq paydo bo‘lganda yuzaga keladigan alam va umidsizlik holati qanday ataladi?",
+[
+"Frustratsiya",
+"Distress (salbiy stress)",
+"Affekt holati",
+"Ehtiros"
+],
+0
+],
+[
+0,
+"«Titraganimiz uchun qo‘rqamiz», ya’ni emotsiya tana o‘zgarishlarini sezishdir, degan g‘oya qaysi nazariyaga tegishli?",
+[
+"Kennon–Bard nazariyasi",
+"Shechter–Singer nazariyasi",
+"Jeyms–Lange nazariyasi",
+"G. Selye nazariyasi"
+],
+2
+],
+[
+0,
+"Kennon–Bard nazariyasiga ko‘ra emotsional kechinma va tana reaksiyasi qanday bog‘langan?",
+[
+"Avval tana reaksiyasi, so‘ng kechinma paydo bo‘ladi",
+"Talamus orqali ikkalasi bir vaqtda yuzaga keladi",
+"Avval kechinma, so‘ng tana reaksiyasi paydo bo‘ladi",
+"Ikkalasi faqat vaziyatni kognitiv baholashga bog‘liq"
+],
+1
+],
+[
+0,
+"Bir xil fiziologik qo‘zg‘alish vaziyatga qarab «hayajon» yoki «quvonch» deb nomlanishini qaysi nazariya tushuntiradi?",
+[
+"Jeyms–Lange nazariyasi",
+"Shechter–Singer ikki omilli nazariyasi",
+"Kennon–Bard nazariyasi",
+"P. Ekman asosiy emotsiyalar nazariyasi"
+],
+1
+],
+[
+0,
+"Xavfni bir zumda aniqlab, qo‘rquv reaksiyasini ishga tushiruvchi miya tuzilmasi qaysi?",
+[
+"Gipotalamus",
+"Bodomsimon tana",
+"Peshona po‘stlog‘i",
+"Gippokamp"
+],
+1
+],
+[
+0,
+"G. Selye bo‘yicha stressning qaysi bosqichida organizm moslashib, zo‘riqish bilan faol kurashadi?",
+[
+"Xavotir bosqichi",
+"Holdan toyish bosqichi",
+"Qarshilik bosqichi",
+"Evstress bosqichi"
+],
+2
+],
+[
+0,
+"Murakkab masalani yechganda paydo bo‘ladigan «topdim!» hissi yuksak hislarning qaysi turiga kiradi?",
+[
+"Axloqiy (ma'naviy)",
+"Intellektual",
+"Estetik (go'zallik hissi)",
+"Ijtimoiy"
+],
+1
+],
+[
+0,
+"P. Ekman ajratgan butun dunyoda bir xil taniladigan oltita asosiy emotsiya qatoriga qaysi biri KIRMAYDI?",
+[
+"Hayrat",
+"Jirkanish",
+"Uyat",
+"G‘azab"
+],
+2
+],
+[
+0,
+"D. Goleman modelida boshqa odamning his-tuyg‘ularini sezish va tushunish qobiliyati qanday nomlanadi?",
+[
+"Empatiya",
+"O‘zini anglash",
+"O‘zini boshqarish",
+"Ijtimoiy ko‘nikmalar"
+],
+0
+],
+[
+1,
+"K. Levinning B = f(P, E) formulasida E harfi nimani bildiradi?",
+[
+"Emotsiya",
+"Muhit",
+"Energiya",
+"Ehtiyoj"
+],
+1
+],
+[
+1,
+"«Katta beshlik» omillaridan qaysi biri ish va o‘qish samaradorligining eng barqaror bashoratchisi hisoblanadi?",
+[
+"Ekstraversiya",
+"Vijdonlilik",
+"Tajribaga ochiqlik",
+"Hamjihatlik"
+],
+1
+],
+[
+1,
+"Neyrotizm darajasi yuqori bo‘lgan shaxsda qaysi motivatsiya ko‘proq ustun kelishi kutiladi?",
+[
+"Muvaffaqiyatsizlikdan qochish motivatsiyasi",
+"Bilishga qiziqish (ichki) motivatsiyasi",
+"Hokimiyat motivatsiyasi",
+"Affiliatsiya motivatsiyasi"
+],
+0
+],
+[
+1,
+"Temperament motivatsiyaning qaysi jihatini belgilaydi?",
+[
+"Mazmunini: qanday maqsadlar tanlanishini",
+"Dinamikasini: qo‘zg‘alish tezligi, kuchi va barqarorligini",
+"Ijtimoiy ahamiyatini: burch yoki shaxsiy manfaat ekanini",
+"Anglanganlik darajasini: ongli yoki ongsiz ekanini"
+],
+1
+],
+[
+1,
+"Kuchli, ammo beqaror energiyaga ega; raqobat va qiyin maqsadlar ruhlantiradi, monotonlik esa so‘ndiradi. Bu qaysi temperamentga xos?",
+[
+"Sangvinik",
+"Flegmatik",
+"Xolerik",
+"Melanxolik"
+],
+2
+],
+[
+1,
+"Talaba imtihondan yiqilgach: «Savollar adolatsiz edi, omadim kelmadi», deydi. J. Rotter bo‘yicha bu qaysi nazorat lokusiga xos?",
+[
+"Eksternal (tashqi) lokus",
+"Internal (ichki) lokus",
+"Avtonom lokus",
+"Integrativ lokus"
+],
+0
+],
+[
+1,
+"Muvaffaqiyatsizlikdan qochuvchi shaxs ko‘pincha qanday vazifalarni tanlaydi?",
+[
+"Juda oson yoki juda qiyin vazifalarni",
+"Faqat o‘rtacha qiyinlikdagi, real vazifalarni",
+"Qiyinligi bosqichma-bosqich ortib boruvchi vazifalarni",
+"Qiyinlikka e’tibor bermay, tasodifiy vazifalarni"
+],
+0
+],
+[
+1,
+"J. Atkinson modeliga ko‘ra maqsadni tanlash (harakat tendensiyasi) qanday belgilanadi?",
+[
+"Motiv kuchi + ehtiyoj kuchi + qobiliyat darajasi",
+"Qobiliyat × sarflangan harakat × omad omili",
+"Umid − qo'rquv (muvaffaqiyat istagi ayirmasi)",
+"Motiv × muvaffaqiyat ehtimoli × natija qadri"
+],
+3
+],
+[
+1,
+"A. Bandura bo‘yicha o‘z samaradorligining (o‘z kuchiga ishonchning) eng kuchli manbai qaysi?",
+[
+"Bilvosita tajriba: boshqalarni kuzatish",
+"Og‘zaki ishontirish",
+"Emotsional holatni talqin qilish",
+"Shaxsiy tajriba: o‘z muvaffaqiyatlari"
+],
+3
+],
+[
+1,
+"Talaba o‘ziga o‘xshash kursdoshining olimpiadada g‘olib bo‘lganini ko‘rib, «men ham uddalayman», deb o‘yladi. Bandura bo‘yicha bu qaysi manba?",
+[
+"Shaxsiy tajriba",
+"Og‘zaki ishontirish",
+"Bilvosita tajriba",
+"Emotsional holat"
+],
+2
+],
+[
+1,
+"E. Desi va R. Rayan bo‘yicha ichki motivatsiya uchun zarur uchta asosiy psixologik ehtiyojga qaysi biri KIRMAYDI?",
+[
+"Avtonomiya",
+"Kompetentlik",
+"Aloqadorlik",
+"Hokimiyat"
+],
+3
+],
+[
+1,
+"Nazorat lokusini o‘lchash uchun qaysi metodika qo‘llaniladi?",
+[
+"T. Elers metodikasi",
+"T. Dembo – S. Rubinshteyn metodikasi",
+"SND so'rovnomasi (E. Bajin va boshq.)",
+"R. Kettellning 16 omilli so‘rovnomasi"
+],
+2
+],
+[
+1,
+"Tadqiqotda vijdonlilik va yutuq motivatsiyasi o‘rtasida r = 0,45 (p < 0,05) aniqlandi. Qaysi xulosa to‘g‘ri?",
+[
+"Vijdonlilik yutuq motivatsiyasini keltirib chiqarishi eksperimentda isbotlandi",
+"Bog‘liqlik kuchsiz va statistik ahamiyatsiz",
+"O‘rtacha kuchdagi ijobiy bog‘liqlik bor, lekin sabab-oqibat isbotlanmagan",
+"Kuchli manfiy bog‘liqlik aniqlandi"
+],
+2
+],
+[
+1,
+"Internal va eksternal lokusli ikki guruhning motivatsiyasi taqqoslanmoqda, taqsimot normal emas. Qaysi mezon to‘g‘ri keladi?",
+[
+"Mann–Uitni U-mezoni",
+"Pirson korrelyatsiyasi",
+"Styudent t-mezoni",
+"Regressiya tahlili"
+],
+0
+],
+[
+2,
+"Xarakter aksentuatsiyasining to‘g‘ri ta’rifi qaysi?",
+[
+"Xarakterning barqaror, total va ijtimoiy moslashuvni buzuvchi patologik o'zgarishi",
+"Vaqtinchalik ruhiy kasallik yoki psixotik holat",
+"Ayrim xarakter xususiyatlarining norma chegarasidagi haddan tashqari kuchayishi",
+"Temperamentning tug‘ma nuqsoni"
+],
+2
+],
+[
+2,
+"P.B. Gannushkin bo‘yicha aksentuatsiya psixopatiyadan qaysi mezonlar asosida farqlanadi?",
+[
+"Totallik, barqarorlik va ijtimoiy dezadaptatsiya",
+"Intellekt darajasi, yosh, jins va ma'lumot",
+"Temperament tipi va xarakterning umumiy yo'nalganligi",
+"Reaksiya vaqti va asab tizimi kuchi"
+],
+0
+],
+[
+2,
+"«Aksentuatsiyalangan shaxslar» asari bilan atamani fanga kiritgan olim kim?",
+[
+"K. Leongard",
+"P.B. Gannushkin",
+"G. Shmishek",
+"A.E. Lichko"
+],
+0
+],
+[
+2,
+"K. Leongard tasnifida qaysi tip temperament aksentuatsiyasiga emas, xarakter aksentuatsiyasiga kiradi?",
+[
+"Gipertim",
+"Distim",
+"Pedantik",
+"Emotiv"
+],
+2
+],
+[
+2,
+"«E’tibor markazida bo‘lishga intiladi, artistlik va o‘zini ko‘rsatishga moyil». Bu Leongardning qaysi tipi?",
+[
+"Ekzaltirlangan",
+"Demonstrativ",
+"Gipertim",
+"Qo‘zg‘aluvchan"
+],
+1
+],
+[
+2,
+"«Kechinmalarda uzoq qolib ketadi, gina saqlaydi, shubhalanadi». Bu qaysi tip?",
+[
+"Pedantik",
+"Qotib qoluvchi",
+"Distim",
+"Xavotirli (qo'rquvchan)"
+],
+1
+],
+[
+2,
+"Leongard–Shmishek so‘rovnomasi tuzilishi qanday?",
+[
+"57 ta savol, 3 ta shkala",
+"88 ta tasdiq, 11 ta shkala",
+"88 ta tasdiq, 10 ta shkala",
+"100 ta tasdiq, 10 ta shkala"
+],
+2
+],
+[
+2,
+"Shmishek so‘rovnomasida «Ekzaltirlangan» shkalasi bo‘yicha kalitga mos javoblar soni nechaga ko‘paytiriladi?",
+[
+"2 ga",
+"3 ga",
+"4 ga",
+"6 ga"
+],
+3
+],
+[
+2,
+"«Demonstrativ» shkalasida (koeffitsient × 2) kalitga mos 10 ta javob olindi. Ball va talqin qanday?",
+[
+"20 ball — yaqqol aksentuatsiya",
+"20 ball — moyillik",
+"30 ball — yaqqol aksentuatsiya",
+"10 ball — ifodalanmagan"
+],
+0
+],
+[
+2,
+"«Gipertim» shkalasida (koeffitsient × 3) kalitga mos 5 ta javob olindi. Ball va talqin qanday?",
+[
+"15 ball — yaqqol aksentuatsiya",
+"10 ball — ifodalanmagan",
+"15 ball — moyillik (tendensiya)",
+"20 ball — yaqqol aksentuatsiya"
+],
+2
+],
+[
+2,
+"Qaysi tip A.E. Lichko tasnifida bor, lekin Leongard tasnifida alohida tip sifatida yo‘q?",
+[
+"Gipertim",
+"Distim",
+"Konform",
+"Demonstrativ"
+],
+2
+],
+[
+2,
+"Lichkoning patoxarakterologik diagnostik so‘rovnomasi (PDO) kimlar uchun mo‘ljallangan va nechta mavzuni o‘z ichiga oladi?",
+[
+"Kattalar; 88 ta tasdiq",
+"14–18 yoshli o‘smirlar; 10 ta mavzu",
+"7–12 yoshli bolalar; 25 ta mavzu",
+"14–18 yoshli o‘smirlar; 25 ta mavzu"
+],
+3
+],
+[
+2,
+"PDO ni Leongard–Shmishek so‘rovnomasidan ajratib turuvchi jihat qaysi?",
+[
+"«Ha / yo‘q» javob shakli qo‘llaniladi",
+"Ishonchlilik shkalalari (ob'ektivlik, dissimulyatsiya) bor",
+"10 ta aksentuatsiya tipini va ularning kombinatsiyalarini aniqlaydi",
+"Asosan kattalar uchun mo‘ljallangan"
+],
+1
+],
+[
+2,
+"Psixolog test natijasini sinf oldida e’lon qilib, o‘quvchini «isteroid» deb atadi. Qaysi talablar buzilgan?",
+[
+"Standart yo‘riqnomadan foydalanish talabi",
+"Maxfiylik va «tamg‘a bosmaslik» etik talablari",
+"Yoshga mos metodika tanlash talabi",
+"Natijani profil sifatida tahlil qilish talabi"
+],
+1
+],
+[
+3,
+"Deprivatsiya nima?",
+[
+"Ehtiyojni uzoq vaqt qondira olmaslik holati",
+"Ehtiyojning o‘z predmetini topishi",
+"Respondentning ma’qul javob berishga intilishi",
+"Ehtiyoj qondirilgach keskinlikning pasayishi"
+],
+0
+],
+[
+3,
+"Motivatsion siklda ehtiyoj o‘z predmetini topadigan bosqich qanday ataladi?",
+[
+"Keskinlik",
+"Faoliyat",
+"Qondirilish",
+"Motiv"
+],
+3
+],
+[
+3,
+"Metodikaning validligi nimani bildiradi?",
+[
+"Takroriy o‘lchashda natijalarning barqarorligini",
+"O‘tkazish va baholashning yagona tartibini",
+"Aynan o‘lchashi kerak bo‘lgan xususiyatni o‘lchashini",
+"Shkala bandlarining ichki izchilligini"
+],
+2
+],
+[
+3,
+"EPPS natijalari «ipsativ». Bu nimani anglatadi?",
+[
+"Shaxs ichidagi ehtiyojlar nisbatini ko'rsatadi, odamlarni taqqoslash cheklangan",
+"Ehtiyoj kuchini boshqa odamlar bilan taqqoslab, normalar asosida baho beradi",
+"Faqat ongsiz (implitsit) motivlarni aniqlaydi",
+"Faqat ijtimoiy maqbullik darajasini o‘lchaydi"
+],
+0
+],
+[
+3,
+"Teng darajada maqbul variantlardan birini tanlashni talab qiluvchi «majburiy tanlov» formatining asosiy afzalligi nima?",
+[
+"Qadriyatlar ierarxiyasini to‘liq ko‘rsatadi",
+"Qutbli sifatlar orqali munosabatni baholaydi",
+"Markaziy tendensiyani kuchaytiradi",
+"Ijtimoiy maqbullik ta’sirini kamaytiradi"
+],
+3
+],
+[
+3,
+"«Mening ishim: zerikarli ○○○○○○○ qiziqarli» ko‘rinishidagi javob formati qanday ataladi?",
+[
+"Likert shkalasi (R. Likert)",
+"Semantik differensial (Ch. Osgud)",
+"Ranjirlash (tartiblab chiqish)",
+"Majburiy tanlov (juft taqqoslash)"
+],
+1
+],
+[
+3,
+"Respondentning har bir bandga «ha» deyishga moyilligini kamaytirish uchun nima qilinadi?",
+[
+"Diqqat-tekshiruv bandlari kiritiladi",
+"Juft ballik shkala qo‘llaniladi",
+"Kraun–Marlou shkalasi qo‘shiladi",
+"Teskari (reverse) bandlar kiritiladi"
+],
+3
+],
+[
+3,
+"Bir odam haqida muhim qaror qabul qilinganda Kronbax alfasi uchun tavsiya etiladigan daraja qancha?",
+[
+"0,70",
+"0,61",
+"0,50",
+"0,90"
+],
+3
+],
+[
+3,
+"Yutuq ehtiyoji bo‘yicha xom ball X = 33, me’yor M = 30, SD = 4. z va T ballari qanday?",
+[
+"z = 0,75; T = 57,5",
+"z = 0,75; T = 75",
+"z = 3; T = 80",
+"z = 1,33; T = 63,3"
+],
+0
+],
+[
+3,
+"Respondentning z-bali −1,25 ga teng. Sten ball va daraja qanday? (Sten = 5,5 + 2z)",
+[
+"3 sten — o‘rta daraja",
+"4 sten — o‘rta daraja",
+"3 sten — past daraja",
+"8 sten — yuqori daraja"
+],
+2
+],
+[
+3,
+"Uch va undan ortiq guruhning ehtiyoj darajasini taqqoslash kerak, taqsimot normal emas. Qaysi usul to‘g‘ri?",
+[
+"Dispersion tahlil (ANOVA)",
+"Kruskal–Uollis mezoni",
+"Mann–Uitni U-mezoni",
+"Spirmen korrelyatsiyasi"
+],
+1
+],
+[
+3,
+"Shkalaning ichki tuzilishini aniqlash uchun qaysi statistik usul qo‘llaniladi?",
+[
+"Klaster tahlili",
+"Regressiya tahlili",
+"Omil tahlili (EFA, CFA)",
+"Styudent t-mezoni"
+],
+2
+],
+[
+3,
+"IPA-matritsada ehtiyojning ahamiyati yuqori, lekin qondirilganligi past. U qaysi kvadrantga tushadi?",
+[
+"Saqlab qolish",
+"Ortiqcha resurs",
+"Ustuvor e’tibor",
+"Past ustuvorlik"
+],
+2
+],
+[
+3,
+"R. Kaufman bo‘yicha ehtiyoj qanday ifodalanadi?",
+[
+"Mavjud holat − kerakli holat",
+"Ahamiyat × qoniqish",
+"Umid − qo‘rquv",
+"Kerakli holat − mavjud holat"
+],
+3
+],
+[
+3,
+"Kontent-tahlilda ikki kodlovchi kelishuvi qaysi ko‘rsatkich bilan baholanadi va qanday qiymat «yaxshi» hisoblanadi?",
+[
+"Koen kappasi, κ ≥ 0,61",
+"Kronbax alfasi, α ≥ 0,70",
+"Pirson r ≥ 0,90",
+"Koen d ≥ 0,80"
+],
+0
+],
+[
+3,
+"BPNSFS shkalasining o‘ziga xos jihati nimada?",
+[
+"Har bir bazaviy ehtiyoj uchun qondirilish va frustratsiya alohida subshkalalarda o‘lchanadi",
+"Qondirilish va frustratsiya bitta shkalaning ikki qarama-qarshi uchi sifatida o‘lchanadi",
+"Myurreyning 15 ehtiyoji majburiy tanlov orqali o‘lchanadi",
+"18 ta terminal va 18 ta instrumental qadriyat ranjirlanadi"
+],
+0
+],
+[
+4,
+"A.N. Leontyev ta’rifiga ko‘ra motiv nima?",
+[
+"Ehtiyojga javob beruvchi, faoliyatni undovchi va yo'naltiruvchi predmet",
+"Ehtiyojning anglangan ko‘rinishi, shaxsni harakatga undovchi ichki sabab",
+"Ongli faoliyatga undovchi murakkab integral psixologik hosila",
+"Harakat yo‘nalishini tanlashni tushuntiruvchi jarayon"
+],
+0
+],
+[
+4,
+"Talaba imtihonga tayyorlanishda qancha kuch sarflashi motivatsiyaning qaysi parametriga tegishli?",
+[
+"Yo‘nalish",
+"Barqarorlik",
+"Polimotivatsiya",
+"Intensivlik"
+],
+3
+],
+[
+4,
+"Quyidagilardan qaysi biri motivga emas, motivatsiyaga xos?",
+[
+"Bitta aniq turtki, masalan, kelajakda shifokor bo'lish istagi",
+"Faoliyatning aniq sababi, undovchi predmet",
+"Nisbatan barqaror shaxs xususiyati",
+"Ko'p motiv va vaziyat omillarini qamrovchi, o'zgaruvchan tizim"
+],
+3
+],
+[
+4,
+"A.N. Leontyev motivlarni «yetakchi (ma’no hosil qiluvchi)» va «qo‘shimcha (motiv-stimullar)» ga qaysi asosda ajratgan?",
+[
+"Faoliyatdagi o‘rniga ko‘ra",
+"Manbaiga ko‘ra",
+"Anglanganlik darajasiga ko‘ra",
+"Ijtimoiy ahamiyatiga ko‘ra"
+],
+0
+],
+[
+4,
+"Ustanovkalar va mayllar motivlarning qaysi turiga kiradi?",
+[
+"Ichki motivlar",
+"Ijtimoiy motivlar",
+"Yetakchi motivlar",
+"Anglanmagan motivlar"
+],
+3
+],
+[
+4,
+"A. Maslou ierarxiyasida qaysi ehtiyoj defitsit (tanqislik) emas, o‘sish ehtiyojiga kiradi?",
+[
+"O‘zini namoyon qilish",
+"Hurmat va e’tirof",
+"Mansublik va muhabbat",
+"Xavfsizlik"
+],
+0
+],
+[
+4,
+"Maslou nazariyasiga bildirilgan asosiy ilmiy tanqid nimadan iborat?",
+[
+"Nazariya faqat hayvonlarda tekshirilgan",
+"Ehtiyojlar soni juda kam ko‘rsatilgan",
+"Nazariya ichki motivatsiyani butunlay inkor etadi",
+"Ierarxiya qat’iy emas, uning empirik tasdig‘i cheklangan"
+],
+3
+],
+[
+4,
+"D. Makklelland ajratgan uchta orttirilgan ehtiyojga qaysi biri KIRMAYDI?",
+[
+"Yutuq",
+"Hokimiyat",
+"Affiliatsiya",
+"Xavfsizlik"
+],
+3
+],
+[
+4,
+"R. Rayan va E. Desi motivatsiya kontinuumida tashqi va identifikatsion motivatsiya orasida qaysi tur joylashgan?",
+[
+"Integrativ",
+"Amotivatsiya",
+"Ichki",
+"Introyektiv"
+],
+3
+],
+[
+4,
+"So‘rovnomada talaba o‘zini ataylab «yaxshiroq» ko‘rsatishga intiladi. Bu qaysi metodologik muammo?",
+[
+"Polimotivatsiya",
+"Implitsit (yashirin) motivlar",
+"Ijtimoiy ma’qullik effekti",
+"Markaziy tendensiya xatosi"
+],
+2
+],
+[
+4,
+"Eksplitsit va implitsit motivlar o‘lchovlari kuchsiz bog‘lanishi (Makklelland va boshq., 1989) qanday xulosaga olib keladi?",
+[
+"Metodlar majmuasi (triangulyatsiya) zarur",
+"So‘rovnomalarning o‘zi yetarli",
+"Proyektiv metodlar keraksiz",
+"Implitsit motivlar aslida mavjud emas"
+],
+0
+],
+[
+4,
+"Psixofiziologik metodlarning (TGR, EEG, yurak urishi) asosiy cheklovi nimada?",
+[
+"Faqat anglangan motivlarni aniqlaydi",
+"Motivning o'zini emas, faollashuvini o'lchaydi",
+"Ijtimoiy ma’qullik ta’siriga juda sezgir",
+"Talqini murakkab va ishonchliligi past"
+],
+1
+],
+[
+4,
+"Ichki, tashqi motivatsiya va amotivatsiyani o‘lchovchi Akademik motivatsiya shkalasi (AMS) muallifi kim?",
+[
+"A. Mehrabian va hamkasblari",
+"R. Vallerand va hamkasblari",
+"K. Zamfir",
+"T. Ehlers va hamkasblari"
+],
+1
+],
+[
+4,
+"Motivatsiyaning qaysi funksiyasi faoliyatga shaxsiy ma’no beradi (A.N. Leontyev)?",
+[
+"Undovchi",
+"Ma’no hosil qiluvchi",
+"Yo‘naltiruvchi",
+"Tartibga soluvchi"
+],
+1
+],
+[
+5,
+"Tematik appersepsiya testi (TAT) mualliflari va yaratilgan yili qaysi?",
+[
+"D. Makklelland va J. Atkinson, 1953",
+"X. Xekxauzen, 1963",
+"G. Myurrey va K. Morgan, 1935",
+"J. Rotter, 1950"
+],
+2
+],
+[
+5,
+"TAT hikoyalarida asosan nima tahlil qilinadi?",
+[
+"Javob berish reaksiya vaqti",
+"Eslab qolingan uzilgan topshiriqlar soni",
+"Teri-galvanik reaksiya kattaligi",
+"Qahramon ehtiyojlari va muhit «bosimlari»"
+],
+3
+],
+[
+5,
+"D. Makklelland (1953) protsedurasida TAT-rasmlar bo‘yicha hikoya yozishdan oldin nima qilinadi?",
+[
+"Sinaluvchi 100 ta stimul-so'zga birinchi xayoliga kelgan so'z bilan javob beradi",
+"Motiv uyg'otiladi: «intellekt testi» va muvaffaqiyatsizlik xabari",
+"Topshiriqlarning yarmi ataylab to‘xtatiladi",
+"Har bir yechim uchun pul to‘lanadi"
+],
+1
+],
+[
+5,
+"Xekxauzen metodikasida «muvaffaqiyatga umid» = 9, «muvaffaqiyatsizlikdan qo‘rquv» = 4. Natija qanday?",
+[
+"Umumiy motivatsiya = 5, yo‘nalganlik = 13",
+"Umumiy motivatsiya = 13, yo‘nalganlik = +5: umid ustun",
+"Umumiy motivatsiya = 13, yo‘nalganlik = −5: qo‘rquv ustun",
+"Umumiy motivatsiya = 36, yo‘nalganlik = 2,25"
+],
+1
+],
+[
+5,
+"B.V. Zeygarnik tajribasining asosiy natijasi qanday?",
+[
+"Uzilganlar tugallanganlardan taxminan 2 baravar ko'p eslanadi",
+"Tugallangan topshiriqlar 2 baravar ko‘p eslab qolinadi",
+"Uzilgan va tugallangan topshiriqlar bir xil eslab qolinadi",
+"Uzilgan topshiriqlar butunlay unutiladi"
+],
+0
+],
+[
+5,
+"Zeygarnik effekti K. Levin maktabida qanday tushuntiriladi?",
+[
+"Uzilgan topshiriqlar qiyinroq bo‘lgani uchun yaxshi eslanadi",
+"Sinaluvchi uzilishdan norozi bo‘lib, affekt holatiga tushadi",
+"Tugallangan topshiriqlar interferensiya tufayli unutiladi",
+"Tugallanmagan niyat «kvazi-ehtiyoj» bo'lib, taranglik saqlaydi"
+],
+3
+],
+[
+5,
+"To‘xtatilgan vazifaga erkin vaziyatda qaytish tendensiyasini kim aniqlagan (1928)?",
+[
+"M. Ovsyankina",
+"B.V. Zeygarnik",
+"F. Xoppe",
+"K. Levin"
+],
+0
+],
+[
+5,
+"F. Xoppe metodikasida sinaluvchi doimo eng oson topshiriqni tanlaydi. Bu nimadan dalolat beradi?",
+[
+"Muvaffaqiyatga intilish motivi ustunligidan",
+"Muvaffaqiyatsizlikdan qochish motivi ustunligidan",
+"Yuqori ichki motivatsiyadan",
+"Affiliatsiya motivi ustunligidan"
+],
+1
+],
+[
+5,
+"E. Desi (1971) «erkin tanlov» tajribasining asosiy xulosasi qanday?",
+[
+"Tashqi mukofot ichki motivatsiyani doimo oshiradi",
+"Pul olgan guruh boshqotirmaga ko‘proq qaytgan",
+"Tashqi mukofot ichki qiziqishni susaytirishi mumkin",
+"Mukofot ichki motivatsiyaga umuman ta’sir qilmaydi"
+],
+2
+],
+[
+5,
+"Desi tajribasida ichki motivatsiya ko‘rsatkichi sifatida nima qayd etilgan?",
+[
+"Yechilgan boshqotirmalar soni",
+"Olingan pul miqdori",
+"Erkin vaqtda (8 daqiqa) boshqotirmaga qaytish",
+"Tajribadan keyingi so‘rovnoma javoblari"
+],
+2
+],
+[
+5,
+"K.G. Yungning assotsiativ eksperimentida qaysi ko‘rsatkich yashirin motiv yoki emotsional kompleksga ishora qiladi?",
+[
+"Javob so‘zining uzunligi",
+"Javob reaksiya vaqtining kechikishi",
+"Stimul so‘zlar soni",
+"Javob so‘zining grammatik turi"
+],
+1
+],
+[
+5,
+"A.R. Luriya assotsiativ eksperimentni qaysi metod bilan to‘ldirgan?",
+[
+"Tapping-test",
+"Kritik miltillash chastotasi",
+"Tutash (birlashgan) motor metodi",
+"Semantik differensial"
+],
+2
+],
+[
+6,
+"Temperamentning to‘g‘ri ta’rifi qaysi?",
+[
+"Psixik faoliyat dinamikasi: tezlik, kuch, ritm, hissiy rang",
+"Faoliyatning mazmuni, maqsadlari va yo'nalganligi",
+"Atrofdagilarga, mehnatga va o‘ziga munosabatlar tizimi",
+"Qobiliyat va yo‘nalganlik yig‘indisi"
+],
+0
+],
+[
+6,
+"«Atrofdagilarga, mehnatga va o‘ziga munosabatlar tizimi; tarbiya va faoliyatda shakllanadi». Bu qaysi tushunchaning ta’rifi?",
+[
+"Temperament",
+"Xarakter",
+"Shaxs",
+"Reaktivlik"
+],
+1
+],
+[
+6,
+"Gippokrat–Galen ta’limotida melanxolik temperamentga qaysi suyuqlik mos keladi?",
+[
+"Sariq safro",
+"Balg‘am",
+"Qon",
+"Qora safro"
+],
+3
+],
+[
+6,
+"Temperamentlarni «his-tuyg‘u» va «faollik» temperamentlariga ajratgan mutafakkir kim (1798)?",
+[
+"Galen",
+"I.P. Pavlov",
+"H. Eysenck",
+"I. Kant"
+],
+3
+],
+[
+6,
+"I.P. Pavlov bo‘yicha kuchli, muvozanatli, ammo inert asab tizimi qaysi temperamentga mos keladi?",
+[
+"Flegmatik",
+"Sangvinik",
+"Xolerik",
+"Melanxolik"
+],
+0
+],
+[
+6,
+"I.P. Pavlov bo‘yicha xolerikning asab tizimi qanday tavsiflanadi?",
+[
+"Kuchli, muvozanatli, harakatchan",
+"Kuchli, muvozanatli, inert",
+"Kuchsiz",
+"Kuchli, muvozanatsiz"
+],
+3
+],
+[
+6,
+"B.M. Teplov va V.D. Nebilitsin maktabi asab tizimi xususiyatlariga qaysilarini qo‘shgan?",
+[
+"Labillik va dinamiklik",
+"Ekstraversiya va neyrotizm",
+"Ergiklik va plastiklik",
+"Faollik va reaktivlik"
+],
+0
+],
+[
+6,
+"H. Eysenck modelida introversiya va yuqori neyrotizm qaysi temperamentga mos keladi?",
+[
+"Xolerik",
+"Flegmatik",
+"Sangvinik",
+"Melanxolik"
+],
+3
+],
+[
+6,
+"Eysenck gipotezasiga ko‘ra neyrotizm qaysi tizim faolligi bilan bog‘liq?",
+[
+"Retikulyar formatsiya",
+"Miyacha",
+"Limbik tizim",
+"Peshona po‘stlog‘i"
+],
+2
+],
+[
+6,
+"A. Thomas va S. Chess (NYLS) ajratgan bolalar temperamenti tiplariga qaysi biri KIRMAYDI?",
+[
+"Oson",
+"Qiyin",
+"Muvozanatsiz",
+"Sekin faollashuvchi"
+],
+2
+],
+[
+6,
+"«Ergiklik» va «plastiklik» tushunchalari qaysi muallif temperament modeliga tegishli?",
+[
+"V.M. Rusalov",
+"J. Strelau",
+"A. Buss va R. Plomin",
+"J. Gray"
+],
+0
+],
+[
+6,
+"Faollashtirish (BAS) va tormozlash (BIS) tizimlari qaysi muallif nazariyasiga tegishli?",
+[
+"J. Gray",
+"M. Rothbart",
+"J. Strelau",
+"H. Eysenck"
+],
+0
+],
+[
+6,
+"A. Buss va R. Plominning EAS modelidagi uchinchi o‘lcham («S») nimani anglatadi?",
+[
+"Sezgirlik",
+"Ijtimoiylik",
+"Stabillik",
+"O‘z-o‘zini tartibga solish"
+],
+1
+],
+[
+6,
+"Chaqaloq temperamentini ota-onalar javobi asosida baholovchi IBQ (M. Rothbart) qaysi metodlar guruhiga kiradi?",
+[
+"O‘z-o‘zini baholash so‘rovnomasi",
+"Eksperimental metod",
+"Ekspert baholash",
+"Genetik metod"
+],
+2
+],
+[
+6,
+"Eysenckning EPQ so‘rovnomasini EPI dan farqlovchi qo‘shimcha shkala qaysi?",
+[
+"Neyrotizm",
+"«Yolg‘on» shkalasi",
+"Ekstraversiya",
+"Psixotizm"
+],
+3
+],
+[
+6,
+"Tapping-testda nuqtalar soni birinchi 5 soniyalik oraliqdan keyin barqaror pasayib bordi. Bu nimadan dalolat beradi?",
+[
+"Asab tizimining kuchliligidan",
+"Yuqori labillikdan",
+"Asab tizimining kuchsizligidan",
+"Ekstraversiyadan"
+],
+2
+],
+[
+6,
+"Kritik miltillash chastotasi asab tizimining qaysi xususiyatini o‘lchaydi?",
+[
+"Kuch",
+"Emotsional reaktivlik",
+"Dinamiklik",
+"Labillik"
+],
+3
+],
+[
+6,
+"EEG da yorug‘lik ta’sirida alfa-ritmning so‘nishi qaysi xususiyat ko‘rsatkichi sifatida qo‘llaniladi?",
+[
+"Labillik",
+"Qo‘zg‘alish kuchi",
+"Emotsional reaktivlik",
+"Harakatchanlik"
+],
+1
 ]
 ]
 }

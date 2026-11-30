@@ -240,7 +240,7 @@
   const css = document.createElement('style');
   css.textContent = `
   .exam-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-top:1rem}
-  .exam-card{display:block;color:var(--text);text-decoration:none}.exam-card h3{margin:0 0 .3rem}
+  .exam-card{display:block;color:var(--text);text-decoration:none}.exam-card h3{margin:0 0 .3rem;color:#1E1A4D}
   .exam-card ol{color:var(--muted);font-size:.9rem;padding-left:1.2rem;margin:.6rem 0 1rem}
   .exam-f{display:block;font-weight:600;margin:.8rem 0}.exam-f input{display:block;width:100%;max-width:420px;margin-top:.3rem;padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:10px;font:inherit;box-sizing:border-box}
   .exam-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.5rem 0}
