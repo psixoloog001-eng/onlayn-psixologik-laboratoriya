@@ -121,6 +121,20 @@
       sec.push(`<section class="card sm-sec"><h2>4. ${L('Qobiliyatlar profili', 'Профиль способностей')}</h2>${html}</section>`);
     }
 
+    // ---- 4b. Iqtidor sohalari va intellekt turlari ----
+    if ((has('iqtidor') && M.iqtidor.s) || (has('gardner') && M.gardner.s)) {
+      const Q2 = window.PL_IQ; let html = '';
+      [['iqtidor', 24], ['gardner', 30]].forEach(([id, mx]) => {
+        if (!has(id) || !M[id].s) return;
+        const D = Q2.CFG[id].D, top = D.slice().sort((x, y) => M[id].s[y[0]] - M[id].s[x[0]]).slice(0, 3);
+        html += `<h3>${esc(nm(id))}</h3>` + top.map((d, i) => bar(esc(Q2.nmD(d)), Math.round(M[id].s[d[0]] / mx * 100), `${M[id].s[d[0]]}/${mx}`, i === 0 ? '#1F9D7A' : null)).join('');
+        if (id === 'iqtidor') strengths.push(L(`${Q2.nmD(top[0]).toLowerCase()} iqtidor`, `${Q2.nmD(top[0]).toLowerCase()} одарённость`));
+      });
+      const miss2 = ['iqtidor', 'gardner'].filter(id => !has(id));
+      html += miss2.length ? `<p class="meta">${L("Yakuniy profil uchun topshiring", 'Для итогового профиля пройдите')}: ${miss2.map(id => `<a href="${link(id)}">${esc(nm(id))}</a>`).join(', ')}</p>` : `<p class="meta">${L("Ikkala test bo'yicha yakuniy profil har bir test natijasi sahifasida ko'rsatiladi.", 'Итоговый профиль по двум тестам показан на странице результатов каждого теста.')}</p>`;
+      sec.push(`<section class="card sm-sec"><h2>${L('Iqtidor sohalari va intellekt turlari', 'Сферы одарённости и виды интеллекта')}</h2>${html}</section>`);
+    }
+
     // ---- 5. Kognitiv funksiyalar ----
     const cog = ['rt', 'stroop', 'span', 'schulte', 'gonogo', 'corsi', 'nback', 'flanker', 'trail', 'words', 'hanoi', 'pulse'].filter(has);
     if (cog.length) {
