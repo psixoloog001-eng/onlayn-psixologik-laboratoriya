@@ -20,7 +20,7 @@
   function pick(ex) {
     const nT = ex.topics.length, by = Array.from({ length: nT }, () => []);
     ex.qs.forEach((q, i) => by[q[0]].push(i));
-    const n = Math.min(COUNT, ex.qs.length), raw = by.map(b => b.length / ex.qs.length * n);
+    const n = Math.min(ex.count || COUNT, ex.qs.length), raw = by.map(b => b.length / ex.qs.length * n);
     const quota = raw.map(Math.floor);
     let rest = n - quota.reduce((a, b) => a + b, 0);
     raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0 && quota[i] < by[i].length) { quota[i]++; rest--; } });
@@ -40,7 +40,7 @@
       <div class="exam-list">${Object.entries(EX).map(([id, e]) => `
         <a class="card exam-card" href="#exam/${id}">
           <h3>${esc(e.title)}</h3>
-          <p>${e.qs.length} ${L("ta savol bazasi", 'вопросов в базе')} · ${COUNT} ${L('ta savol', 'вопросов')} · ${MINUTES} ${L('daqiqa', 'минут')}</p>
+          <p>${e.qs.length} ${L("ta savol bazasi", 'вопросов в базе')} · ${e.count || COUNT} ${L('ta savol', 'вопросов')} · ${e.minutes || MINUTES} ${L('daqiqa', 'минут')}</p>
           <ol>${e.topics.map(tp => `<li>${esc(tp)}</li>`).join('')}</ol>
           <span class="btn">${L('Testni boshlash', 'Начать тест')}</span>
         </a>`).join('')}</div>`;
@@ -56,7 +56,7 @@
       <a href="#exams">← ${t('back')}</a>
       <h1>${esc(e.title)}</h1>
       <div class="card">
-        <p>${esc(L(`Testda ${COUNT} ta savol bo'ladi, ular ${e.qs.length} ta savollik bazadan barcha mavzular bo'yicha mutanosib ravishda tasodifiy tanlanadi. Har bir savolda 4 ta javob varianti bor, faqat bittasi to'g'ri. Vaqt — ${MINUTES} daqiqa; vaqt tugasa, test avtomatik yakunlanadi. Savollar orasida bemalol oldinga-orqaga o'tishingiz mumkin.`, `В тесте ${COUNT} вопросов, они случайно выбираются из базы в ${e.qs.length} вопросов пропорционально по всем темам. В каждом вопросе 4 варианта, верный только один. Время — ${MINUTES} минут; по истечении тест завершится автоматически. Между вопросами можно свободно переходить.`))}</p>
+        ${(e.count || COUNT) >= e.qs.length ? `<p>${esc(L(`Testda ${e.qs.length} ta savol bor, ular har bir talabaga aralash tartibda beriladi, javob variantlari ham aralashtiriladi. Har bir savolda 4 ta javob varianti bor, faqat bittasi to'g'ri. Vaqt — ${e.minutes || MINUTES} daqiqa; vaqt tugasa, test avtomatik yakunlanadi. Savollar orasida bemalol oldinga-orqaga o'tishingiz mumkin.`, `В тесте ${e.qs.length} вопросов, каждому студенту они даются в случайном порядке, варианты ответов тоже перемешиваются. В каждом вопросе 4 варианта, верный только один. Время — ${e.minutes || MINUTES} минут; по истечении тест завершится автоматически. Между вопросами можно свободно переходить.`))}</p>` : `<p>${esc(L(`Testda ${e.count || COUNT} ta savol bo'ladi, ular ${e.qs.length} ta savollik bazadan barcha mavzular bo'yicha mutanosib ravishda tasodifiy tanlanadi. Har bir savolda 4 ta javob varianti bor, faqat bittasi to'g'ri. Vaqt — ${e.minutes || MINUTES} daqiqa; vaqt tugasa, test avtomatik yakunlanadi. Savollar orasida bemalol oldinga-orqaga o'tishingiz mumkin.`, `В тесте ${e.count || COUNT} вопросов, они случайно выбираются из базы в ${e.qs.length} вопросов пропорционально по всем темам. В каждом вопросе 4 варианта, верный только один. Время — ${e.minutes || MINUTES} минут; по истечении тест завершится автоматически. Между вопросами можно свободно переходить.`))}</p>`}${e.img ? `<p class="notice">${L("Diqqat: har bir rasmni sinchiklab ko'ring! Oxirgi qatordagi narsalar yuqoridagilardan biroz farq qilishi mumkin (soat boshqa vaqtni, banan yoki parrak boshqa sonni ko'rsatadi). Amallar tartibiga ham e'tibor bering: avval ko'paytirish va bo'lish, keyin qo'shish va ayirish.", 'Внимание: рассматривайте каждый рисунок внимательно! Предметы в последней строке могут отличаться от верхних (часы показывают другое время, другое число бананов или лопастей). Соблюдайте порядок действий: сначала умножение и деление, затем сложение и вычитание.')}</p>` : ''}
         <label class="exam-f">${L('Ism va familiya', 'Имя и фамилия')}<input id="xname" maxlength="80" value="${esc(me.n || '')}" autocomplete="name"></label>
         <label class="exam-f">${L('Guruh', 'Группа')}<input id="xgroup" maxlength="30" placeholder="${L('masalan: PS-21', 'например: PS-21')}" value="${esc(me.g || '')}"></label>
         <div class="notice warn exam-rules"><strong>${L('Test qoidalari', 'Правила теста')}:</strong>
@@ -83,7 +83,8 @@
     });
   }
 
-  function left() { return Math.max(0, MINUTES * 60 - Math.floor((Date.now() - run.t0) / 1000)); }
+  const MIN = () => (EX[run.id] && EX[run.id].minutes) || MINUTES;
+  function left() { return Math.max(0, MIN() * 60 - Math.floor((Date.now() - run.t0) / 1000)); }
   const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
   function viewQ() {
@@ -97,6 +98,7 @@
         <div class="exam-wm" aria-hidden="true">${Array.from({ length: 12 }, () => `<span>${esc(run.name)}${run.group ? ' · ' + esc(run.group) : ''}</span>`).join('')}</div>
         <p class="meta">${L('Savol', 'Вопрос')} ${k + 1} / ${n} · ${esc(e.topics[q[0]])}</p>
         <h2>${esc(q[1])}</h2>
+        ${q[4] ? `<img class="exam-img" src="${q[4]}" alt="" draggable="false">` : ''}
         <div class="exam-opts">${it.o.map((oi, j) => `<button type="button" data-o="${oi}" class="${run.ans[k] === oi ? 'on' : ''}"><span>${'ABCD'[j]}</span>${esc(q[2][oi])}</button>`).join('')}</div>
       </div>
       <div class="row-actions exam-nav">
@@ -136,7 +138,7 @@
     clearInterval(tick); hideWarn(); exitFull();
     const e = EX[run.id], n = run.items.length;
     const ok = run.items.map((it, k) => run.ans[k] === e.qs[it.i][3]);
-    const score = ok.filter(Boolean).length, pct = Math.round(score / n * 100), sec = Math.min(MINUTES * 60, Math.round((Date.now() - run.t0) / 1000));
+    const score = ok.filter(Boolean).length, pct = Math.round(score / n * 100), sec = Math.min(MIN() * 60, Math.round((Date.now() - run.t0) / 1000));
     run.done = true; clearRun();
     saveResult({ type: 'exam', id: run.id, name: run.name, group: run.group, value: score, max: n, pct, time: sec, q: run.items.map((it, k) => [it.i, run.ans[k]]), leaves: run.leaves || 0, away: Math.round((run.away || 0) / 1000), ended: reason || '' });
     const payload = { rid: run.rid || ('r' + Date.now().toString(36)), exam: run.id, title: e.title, name: run.name, group: run.group || '', score, max: n, pct, grade: +grade(pct)[0], time: sec, leaves: run.leaves || 0, away: Math.round((run.away || 0) / 1000), ended: reason || '', q: run.items.map(it => it.i), a: run.items.map((it, k) => run.ans[k]), started: run.t0 };
@@ -174,7 +176,9 @@
         <div class="card exam-rv ${ok[k] ? 'right' : 'wrong'}">
           <p class="meta">${k + 1}. ${ok[k] ? '✓ ' + L("To'g'ri", 'Верно') : a < 0 ? '✗ ' + L('Javob berilmagan', 'Нет ответа') : '✗ ' + L("Noto'g'ri", 'Неверно')}</p>
           <p><strong>${esc(q[1])}</strong></p>
+          ${q[4] ? `<img class="exam-img sm" src="${q[4]}" alt="" loading="lazy">` : ''}
           <ul>${it.o.map((oi, j) => `<li class="${oi === q[3] ? 'c' : oi === a ? 'x' : ''}"><span>${'ABCD'[j]}</span>${esc(q[2][oi])}${oi === q[3] ? ` <em>— ${L("to'g'ri javob", 'верный ответ')}</em>` : oi === a ? ` <em>— ${L('sizning javobingiz', 'ваш ответ')}</em>` : ''}</li>`).join('')}</ul>
+          ${q[5] ? `<p class="exam-sol"><b>${L('Yechim', 'Решение')}:</b> ${esc(q[5])}</p>` : ''}
         </div>`; }).join('')}</div>
       <div class="row-actions"><a class="btn" href="#exam/${r.id}" onclick="setTimeout(route,0)">${L('Qayta topshirish (yangi savollar)', 'Пройти снова (новые вопросы)')}</a><button class="btn secondary" onclick="window.print()">${L('Chop etish / PDF', 'Печать / PDF')}</button><a class="btn secondary" href="#exams">${t('navExams')}</a></div>`;
     window.scrollTo(0, 0);
@@ -250,6 +254,11 @@
   .exam-dots button.ok{background:#C9BEFF;color:#16123F;border-color:#C9BEFF}.exam-dots button.cur{outline:3px solid #4FE0C1;outline-offset:1px}
   .exam-q h2{font-size:1.2rem;line-height:1.45;margin:.4rem 0 1rem}
   .exam-opts{display:flex;flex-direction:column;gap:.55rem}
+  .exam-img{display:block;max-width:100%;max-height:430px;margin:0 auto 1rem;border-radius:12px;border:1px solid #E6E1F7;background:#fff;-webkit-user-drag:none;user-select:none;pointer-events:none}
+  .exam-img{width:auto !important;height:auto !important;align-self:center}
+  .exam-img.sm{align-self:flex-start}
+  .exam-img.sm{max-height:220px;margin:.3rem 0 .5rem}
+  .exam-sol{margin:.4rem 0 0;padding:.5rem .7rem;background:#F4F1FD;border-radius:8px;font-size:.92rem}
   .exam-opts button{display:flex;gap:.8rem;align-items:flex-start;text-align:left;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text);font:inherit;cursor:pointer;line-height:1.45}
   .exam-opts button:hover{border-color:var(--accent)}
   .exam-opts button span,.exam-rv li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
