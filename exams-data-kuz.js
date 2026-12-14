@@ -19,9 +19,9 @@ window.EXAMS.kuzatuv = {
 "52",
 "48"
 ],
-1,
+0,
 "img/kuz/q01.jpg",
-"Kalit = 5, shesterna = 10, ikkita gayka = 2, demak bitta gayka = 1. Pastda: 1 + 5 × 10 = 51."
+""
 ],
 [
 0,
@@ -29,12 +29,12 @@ window.EXAMS.kuzatuv = {
 [
 "4",
 "15",
-"11",
+"6",
 "9"
 ],
-2,
+0,
 "img/kuz/q02.jpg",
-"To'p = 6, soat 3:00 ni ko'rsatadi = 3. Ventilyatorda 3 ta parrak: 3 × 3 − 3 = 6, demak har parrak = 1. Pastda soat 2:00 = 2, ventilyatorda bitta parrak = 1: 2 × 6 − 1 = 11."
+""
 ],
 [
 0,
@@ -54,13 +54,13 @@ window.EXAMS.kuzatuv = {
 "So'roq belgisi o'rniga mos keladigan sonni toping.",
 [
 "97",
-"98",
+"630",
 "616",
 "96"
 ],
-1,
+0,
 "img/kuz/q04.jpg",
-"To'ng'iz = 14, uchta qushcha = 6 (har biri 2), bug'u = 40. Pastda bug'u shoxida qushcha bor: 40 + 2 = 42, ikkita qushcha = 4. 42 + 4 × 14 = 98."
+""
 ],
 [
 0,
@@ -68,12 +68,12 @@ window.EXAMS.kuzatuv = {
 [
 "21",
 "31",
-"23",
+"46",
 "28"
 ],
-2,
+0,
 "img/kuz/q05.jpg",
-"Shakl = olti burchak + besh burchak + kvadrat = 6 + 5 + 4 = 15. Ventilyator (4 parrak) = 4, soat 3:00 = 3. Pastda: 4 + 2 (soat 2:00) × 11 (kvadratsiz shakl) − 3 (3 parrakli ventilyator) = 23."
+""
 ],
 [
 0,
@@ -97,9 +97,9 @@ window.EXAMS.kuzatuv = {
 "40",
 "27"
 ],
-3,
+0,
 "img/kuz/q07.jpg",
-"Yulduz = 6, ventilyator (4 parrak) = 4, soat 3:00 = 3. Pastda: 3 parrakli ventilyator = 3, soat 2:00 = 2, ikki yulduz = 12: 3 + 2 × 12 = 27."
+""
 ],
 [
 0,
@@ -110,9 +110,9 @@ window.EXAMS.kuzatuv = {
 "26",
 "30"
 ],
-1,
+0,
 "img/kuz/q08.jpg",
-"Juft krossovka = 10, mushuk = 5, juft hushtak = 4, demak bitta hushtak = 2. Pastda: 10 + 5 × 2 = 20."
+""
 ],
 [
 0,
@@ -136,9 +136,9 @@ window.EXAMS.kuzatuv = {
 "33",
 "15"
 ],
-3,
+0,
 "img/kuz/q10.jpg",
-"Juft etik = 10, eskimos = 5, durbin = 4. Pastda bitta etik = 5, bir ko'zli truba = 2: 5 + 5 × 2 = 15."
+""
 ],
 [
 0,
@@ -162,9 +162,9 @@ window.EXAMS.kuzatuv = {
 "90",
 "50"
 ],
-3,
+0,
 "img/kuz/q12.jpg",
-"Zebra = 20, qo'y = 10, ikkita bant = 6 (bitta = 3). Pastda: 20 + 10 × 3 = 50."
+""
 ],
 [
 0,
@@ -188,9 +188,9 @@ window.EXAMS.kuzatuv = {
 "20",
 "27"
 ],
-3,
+0,
 "img/kuz/q14.jpg",
-"Cho'rtan baliq = 7, qayiqdagi baliqchi = 6, kepka = 2. Pastda baliqchi baliq tutgan: 6 + 7 = 13. 13 + 2 × 7 = 27."
+""
 ],
 [
 0,
@@ -227,9 +227,9 @@ window.EXAMS.kuzatuv = {
 "6",
 "5"
 ],
-2,
+0,
 "img/kuz/q17.jpg",
-"Qizil gul = 40, binafsha gul = 10, ikkita kungaboqar = 4 (bitta = 2). Pastda: 2 + 40 : 10 = 6."
+""
 ],
 [
 0,
@@ -292,9 +292,9 @@ window.EXAMS.kuzatuv = {
 "55",
 "60"
 ],
-1,
+0,
 "img/kuz/q22.jpg",
-"Olma = 20, apelsin = 10, limon = 3. Pastda: 10 + 20 × 3 = 70."
+""
 ],
 [
 0,
@@ -357,9 +357,9 @@ window.EXAMS.kuzatuv = {
 "128",
 "91"
 ],
-1,
+0,
 "img/kuz/q27.jpg",
-"Juft qo'lqop = 10 (bitta = 5), qalpoqli cho'chqa = 11, qalpoq = 3. Pastda: 3 + (11 + 5) × (11 − 3) = 3 + 16 × 8 = 131."
+""
 ]
 ]
 };
