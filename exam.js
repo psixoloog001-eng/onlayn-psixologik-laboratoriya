@@ -26,7 +26,7 @@
     raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0 && quota[i] < by[i].length) { quota[i]++; rest--; } });
     const ids = [];
     by.forEach((b, i) => ids.push(...shuffle(b.slice()).slice(0, quota[i])));
-    return shuffle(ids).map(i => ({ i, o: shuffle([0, 1, 2, 3]) }));
+    return shuffle(ids).map(i => ({ i, o: ex.qs[i][6] ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]) }));
   }
   const loadRun = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
   const saveRun = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
